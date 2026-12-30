@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>scaifab — Zero-Trust Control Plane for Disaggregated Scientific AI</title>
+  <meta name="description" content="Control plane for disaggregated scientific AI across on-prem and neocloud fleets for Zero Trust orchestration and heterogeneous observability.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f2744;
+      --teal: #0d7377;
+      --teal-light: #e6f4f4;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --code-bg: #0b192c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--teal-light);
+      color: var(--teal);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: left;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.18;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 740px;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1a3a63;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+    }
+
+    /* Architecture SVG Diagram Card */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 39, 68, 0.04);
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 3-Column Persona Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .card ul li {
+      margin-bottom: 6px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--teal);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* ISC 2027 Banner */
+    .poster-box {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .poster-box {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    .poster-box h2 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .poster-box p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .poster-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 18px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .poster-meta div {
+      margin-bottom: 8px;
+    }
+
+    .poster-meta div:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-accent {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #0f8a8e;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 32px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        scaifab <span class="brand-tag">Apache 2.0</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#personas">Who It Serves</a>
+        <a href="#isc2027">ISC 2027 Preview</a>
+        <a href="https://github.com/scaifab/scaifab">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Pre-Alpha Research Preview &bull; ISC High Performance 2027</span>
+      <h1>Zero-Trust Resource &amp; Observability Control Plane for Disaggregated Scientific AI</h1>
+      <p>
+        scaifab bridges on-premises HPC clusters (Slurm) and elastic neocloud GPU pools (Kubernetes / Slurm-on-K8s).
+        By lining up latency SLAs, cryptographic identity, and inline Data Loss Prevention ahead of execution, it keeps sensitive scientific datasets local while routing disaggregated workloads across heterogeneous fleets without starving GPUs.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/scaifab/scaifab">Explore on GitHub &rarr;</a>
+        <a class="btn btn-secondary" href="#isc2027">ISC 2027 Project Poster</a>
+        <a class="btn btn-secondary" href="https://github.com/scaifab/scaifab/issues">Become a Design Partner</a>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Reference Architecture</h2>
+      <p class="section-lead">
+        In our v0.1 reference pipeline for Numerical Weather Prediction (ERA5) and AI-coupled CFD surrogates, compute-bound Prefill runs locally over sovereign storage while compressed KV caches stream across a Zero-Trust overlay to spot Decode workers.
+      </p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 390" width="100%" height="auto" role="img" aria-label="scaifab Hybrid Disaggregated Architecture Diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d7377" />
+            </marker>
+            <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2744" />
+            </marker>
+          </defs>
+
+          <!-- Left Enclave: On-Prem -->
+          <rect x="16" y="16" width="320" height="230" rx="8" fill="#f1f5f9" stroke="#0f2744" stroke-width="1.5" />
+          <text x="32" y="42" font-size="13" font-weight="700" fill="#0f2744">ON-PREM / EDGE ENCLAVE (TRUSTED)</text>
+          <text x="32" y="60" font-size="11" fill="#475569">Bare-Metal Slurm / Local Kubernetes</text>
+
+          <rect x="32" y="74" width="288" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+          <text x="44" y="96" font-size="12" font-weight="700" fill="#1e293b">Sovereign Scientific Storage</text>
+          <text x="44" y="114" font-size="11" fill="#475569">ERA5 Grids, CFD Meshes &bull; 0B Raw Egress</text>
+
+          <line x1="176" y1="136" x2="176" y2="158" stroke="#0d7377" stroke-width="2" marker-end="url(#arrow)" />
+
+          <rect x="32" y="162" width="288" height="68" rx="6" fill="#e6f4f4" stroke="#0d7377" stroke-width="1.5" />
+          <text x="44" y="185" font-size="12" font-weight="700" fill="#0f2744">Prefill Stage (Compute-Bound FLOPs)</text>
+          <text x="44" y="203" font-size="11" fill="#1e293b">FP8/INT4 KV Quantization + Inline DLP Gate</text>
+
+          <!-- Center WAN Tunnel -->
+          <line x1="336" y1="196" x2="620" y2="196" stroke="#0d7377" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+          <rect x="364" y="138" width="232" height="46" rx="6" fill="#ffffff" stroke="#0d7377" />
+          <text x="480" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2744">Zero-Trust WAN Overlay</text>
+          <text x="480" y="173" text-anchor="middle" font-size="10" fill="#475569">SPIFFE mTLS &bull; Internet / NREN / SD-WAN</text>
+          <text x="480" y="214" text-anchor="middle" font-size="10" font-weight="600" fill="#0d7377">Encrypted KV-Cache Stream Only</text>
+
+          <!-- Right Enclave: Neocloud -->
+          <rect x="624" y="16" width="320" height="230" rx="8" fill="#f1f5f9" stroke="#0f2744" stroke-width="1.5" />
+          <text x="640" y="42" font-size="13" font-weight="700" fill="#0f2744">NEOCLOUD SPOT POOL (ELASTIC)</text>
+          <text x="640" y="60" font-size="11" fill="#475569">Kubernetes / Slurm-on-K8s (Soperator, Slinky)</text>
+
+          <rect x="640" y="74" width="288" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+          <text x="652" y="96" font-size="12" font-weight="700" fill="#1e293b">SPIFFE Attestation &amp; Preemption Guard</text>
+          <text x="652" y="114" font-size="11" fill="#475569">SVID Identity + Instant Slurm Failover</text>
+
+          <line x1="784" y1="158" x2="784" y2="136" stroke="#0d7377" stroke-width="2" marker-end="url(#arrow)" />
+
+          <rect x="640" y="162" width="288" height="68" rx="6" fill="#e6f4f4" stroke="#0d7377" stroke-width="1.5" />
+          <text x="652" y="185" font-size="12" font-weight="700" fill="#0f2744">Decode Stage (Memory-Bandwidth)</text>
+          <text x="652" y="203" font-size="11" fill="#1e293b">High-Concurrency Token Rollout (Spot Tier)</text>
+
+          <!-- Bottom Control Plane -->
+          <rect x="176" y="280" width="608" height="94" rx="8" fill="#0f2744" />
+          <text x="480" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">scaifab CONTROL PLANE</text>
+          <text x="480" y="328" text-anchor="middle" font-size="11.5" fill="#cbd5e1">1. Zero-Trust &amp; SLA Broker (Context Length + DLP + WAN RTT + Spot Cost)</text>
+          <text x="480" y="347" text-anchor="middle" font-size="11.5" fill="#cbd5e1">2. Dynamic Provisioner (K8s Pods/VMs &rarr; Slurm) &bull; 3. Hop-by-Hop Telemetry Spine</text>
+
+          <!-- Control Plane Arrows -->
+          <line x1="250" y1="280" x2="250" y2="248" stroke="#0f2744" stroke-width="2" marker-end="url(#arrow-navy)" />
+          <line x1="710" y1="280" x2="710" y2="248" stroke="#0f2744" stroke-width="2" marker-end="url(#arrow-navy)" />
+        </svg>
+        <p class="diagram-caption">
+          <strong>Negotiate &rarr; Provision &rarr; Expose:</strong> scaifab verifies cryptographic workload identity and SLA budgets before provisioning burst resources, wrapping future zero-touch edge onboarding inside a strict Zero-Trust envelope.
+        </p>
+      </div>
+    </section>
+
+    <section id="personas">
+      <h2>Designed for Three Core Personas</h2>
+      <p class="section-lead">
+        A single telemetry and policy spine serves interactive terminal diagnostics for researchers, predictable APIs for app builders, and declarative governance for infrastructure operators.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <span class="card-tag">Persona 1A &bull; HPC &amp; Research</span>
+            <h3>SciAI Researchers &amp; RSEs</h3>
+            <p>
+              Keep existing <code>sbatch</code> workflows without learning Kubernetes. Inspect every hop of a split pipeline from the terminal with <code>mtr</code>-style latency, jitter, and queue telemetry.
+            </p>
+          </div>
+          <ul>
+            <li>Native Slurm integration (no code rewrites)</li>
+            <li><code>scaifabctl trace</code> hop-by-hop diagnostics</li>
+            <li>Automatic fallback when WAN links saturate</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Persona 1B &bull; Applications</span>
+            <h3>SciFM Users &amp; App Builders</h3>
+            <p>
+              Build interactive scientific copilots and agents over weather, CFD, or materials foundation models using a lightweight Python SDK or OpenAI-compatible endpoint.
+            </p>
+          </div>
+          <ul>
+            <li>Per-app <code>TTFT</code> and <code>TPOT</code> latency targets</li>
+            <li>Automated spot-cost caps per workflow</li>
+            <li>Inline DLP protection for proprietary meshes/data</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Persona 2 &bull; Infrastructure</span>
+            <h3>HPC Grid &amp; Enterprise Operators</h3>
+            <p>
+              Feed idle campus or lab GPU cycles into a federated compute grid with instant Slurm preemption failover, or govern enterprise clusters via Kubernetes CRDs.
+            </p>
+          </div>
+          <ul>
+            <li>Declarative Kubernetes Operator &amp; CRDs</li>
+            <li>Prometheus, Grafana &amp; OpenTelemetry metrics</li>
+            <li><code>Watts/token</code> efficiency &amp; SPIFFE audit logs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="isc2027">
+      <div class="poster-box">
+        <div>
+          <h2>Proposed ISC High Performance 2027 Project Poster</h2>
+          <p>
+            <strong>Title:</strong> scaifab: A Zero-Trust, Cost-Aware Orchestration Fabric for Hybrid Edge-to-Neocloud Disaggregated Scientific AI
+          </p>
+          <p>
+            Our project poster submission outlines the analytical KV-transfer model, Zero-Trust overlay architecture, and v0.1 open-source roadmap ahead of ISC 2027 in Hamburg.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-accent" href="https://github.com/scaifab/scaifab">View Repository &amp; Roadmap</a>
+            <a class="btn btn-secondary" href="https://github.com/scaifab/scaifab/issues">Collaborate on v0.1</a>
+          </div>
+        </div>
+        <div class="poster-meta">
+          <div><strong>Venue:</strong> ISC High Performance 2027</div>
+          <div><strong>Location:</strong> Hamburg, Germany (June 2027)</div>
+          <div><strong>Track:</strong> Project Posters (Emerging OSS)</div>
+          <div><strong>License:</strong> Apache License 2.0</div>
+          <div><strong>Status:</strong> Pre-Alpha (v0.1 Prototyping)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>scaifab</strong> &bull; Open-Source Scientific AI Control Plane (Apache 2.0)</div>
+      <div>
+        <a href="https://github.com/scaifab">GitHub Organization</a> &bull;
+        <a href="https://github.com/scaifab/scaifab">Source Code</a> &bull;
+        <a href="https://github.com/scaifab/scaifab/issues">Design Partner Intake</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
